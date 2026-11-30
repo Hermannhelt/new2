@@ -1309,7 +1309,7 @@ function buildSwipe(s,p,pi){
   const r=i=>p.ratios?p.ratios[i]:(p.ratio||.8);
   // every picture cropped to the first one's format here (originals stay untouched in the project); wide pictures are left out
   const r0=r(0),idx=Array.from({length:p.n},(_,i)=>i).filter(i=>(p.swipeWide||r(i)<=1)&&!(p.clips&&p.clips[i]&&!p.clips[i].swipe)),N=idx.length+(p.cover?1:0);
-  w.innerHTML=`<div class="ov-slides">${p.cover?`<button class="ov-slide" data-i="0" style="--r:${r0}" aria-label="${p.title}"><img src="${p.cover.src}" alt="" loading="eager"></button>`:""}${idx.map(i=>`<button class="ov-slide" data-i="${i}" style="--r:${p.swipeWide&&r(i)>1?(p.swipeWideRatio||r(i)):r0}" aria-label="${p.title}, image ${i+1} of ${p.n}">${p.clips&&p.clips[i]?media(p,i,""):`<img src="${p.img(i)}" alt="" loading="${i<2?"eager":"lazy"}">`}</button>`).join("")}</div><div class="pd-progress ov-progress" aria-hidden="true"><i style="width:${100/N}%"></i></div>`;
+  w.innerHTML=`<div class="ov-slides">${p.cover?`<button class="ov-slide" data-i="0" style="--r:${r0}" aria-label="${p.title}"><img src="${p.cover.src}" alt="" loading="eager"></button>`:""}${idx.map(i=>`<button class="ov-slide" data-i="${i}" style="--r:${p.swipeWide&&r(i)>1?(p.swipeWideRatio||r(i)):r0}" aria-label="${p.title}, image ${i+1} of ${p.n}">${p.clips&&p.clips[i]?media(p,i,"").replace(" autoplay "," data-delay=\"3000\" "):`<img src="${p.img(i)}" alt="" loading="${i<2?"eager":"lazy"}">`}</button>`).join("")}</div><div class="pd-progress ov-progress" aria-hidden="true"><i style="width:${100/N}%"></i></div>`;
   s.appendChild(w);
   const sl=w.querySelector(".ov-slides"),bar=w.querySelector(".ov-progress i");
   const upd=()=>{const max=sl.scrollWidth-sl.clientWidth;bar.style.transform=`translateX(${(max>0?sl.scrollLeft/max:0)*(N-1)*100}%)`};
@@ -2103,6 +2103,12 @@ document.addEventListener("click",e=>{const t=e.target,v=!t.closest?null:t.match
 // a video playing with sound goes quiet again once it leaves the screen
 {const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&!en.target.muted){en.target.muted=true;const g=en.target.parentElement.querySelector(".snd-tag");if(g)g.textContent="Sound"}}));
  const watch=()=>document.querySelectorAll("video.sound-clip:not([data-io])").forEach(v=>{v.dataset.io=1;io.observe(v)});
+ watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})}
+
+// Overview thumbnails: a clip shows its still first and starts about 3 s after it comes into view
+{const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;clearTimeout(v._t);
+   if(en.isIntersecting){if(v.paused)v._t=setTimeout(()=>v.play().catch(()=>{}),+v.dataset.delay)}else v.pause()}),{threshold:.5});
+ const watch=()=>document.querySelectorAll("video[data-delay]:not([data-dio])").forEach(v=>{v.dataset.dio=1;io.observe(v)});
  watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})}
 </script>
 </body>
