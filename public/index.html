@@ -1448,7 +1448,7 @@ document.getElementById("close-info").onclick=()=>info(false);scrim.onclick=()=>
 
 function media(p,i,img){const c=p.clips&&p.clips[i],al=p.alts&&p.alts[i];
   if(al)return`<span class="alt-swap">${img}<img class="alt-b" src="${al}" alt=""></span>`; // two takes of one sitter, swapping every 2 s
-  return c?`<video${c.sound?' class="sound-clip"':""} src="${c.src}" poster="${c.poster}" muted loop autoplay playsinline preload="${c.sound?"metadata":"auto"}" aria-label="${p.title}, video${c.sound?", tap for sound":""}"></video>${c.sound?'<span class="snd-tag" aria-hidden="true">Sound</span>':""}`:img}
+  return c?`<video${c.sound?' class="sound-clip"':""} src="${c.src}" poster="${c.poster}" muted loop autoplay playsinline preload="metadata" aria-label="${p.title}, video${c.sound?", tap for sound":""}"></video>${c.sound?'<span class="snd-tag" aria-hidden="true">Sound</span>':""}`:img}
 const lb=document.getElementById("lightbox"),lbImg=document.getElementById("lb-img");let cur=[0,0];
 function render(){const[pi,i]=cur,p=projects[pi];lbImg.style.aspectRatio=p.ratios?p.ratios[i]:(p.ratio||ratios[i%ratios.length]);
   lbImg.style.width="";lbImg.style.height="";
@@ -1709,7 +1709,7 @@ function openProduct(pr){curP=pr;document.getElementById("pd-press").hidden=pr.s
    mo.insertAdjacentHTML("beforeend",seriesNext(se&&se.name));wireSeriesNext(mo)}
   document.getElementById("added").hidden=true;prod.classList.remove("scrolled");prod.hidden=false;prod.tabIndex=-1;prod.focus({preventScroll:true})}
 function openBook(){curP=BOOK;const pi=document.getElementById("product-img");
-  pi.innerHTML=`<div class="slides" id="slides" style="--ar:1;--arp:${1/.95}">${BOOK.imgs.map((src,n)=>`<div class="slide clean bk${n?"":" hero"}" aria-label="Flower Men book">${/-flip\./.test(src)?`<video src="img/book/flower-men-book-flip.mp4" poster="${src}" muted loop playsinline autoplay preload="auto" aria-label="Leafing through the Flower Men book"></video>`:`<img src="${src}" alt="Flower Men book by Ken Hermann"${n?' loading="lazy"':""}>`}</div>`).join("")}</div>`;
+  pi.innerHTML=`<div class="slides" id="slides" style="--ar:1;--arp:${1/.95}">${BOOK.imgs.map((src,n)=>`<div class="slide clean bk${n?"":" hero"}" aria-label="Flower Men book">${/-flip\./.test(src)?`<video src="img/book/flower-men-book-flip.mp4" poster="${src}" muted loop playsinline autoplay preload="metadata" aria-label="Leafing through the Flower Men book"></video>`:`<img src="${src}" alt="Flower Men book by Ken Hermann"${n?' loading="lazy"':""}>`}</div>`).join("")}</div>`;
   {const sl=pi.querySelector("#slides"),n=sl.children.length;sl.insertAdjacentHTML("afterend",`<div class="pd-progress" aria-hidden="true"><i style="width:${100/n}%"></i></div>`);
    const bar=pi.querySelector(".pd-progress i"),upd=()=>{const max=sl.scrollWidth-sl.clientWidth;bar.style.transform=`translateX(${(max>0?sl.scrollLeft/max:0)*(n-1)*100}%)`};
    sl.addEventListener("scroll",upd,{passive:true});upd();dragScroll(sl)}
