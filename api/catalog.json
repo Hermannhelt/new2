@@ -577,14 +577,348 @@
     },
     {
      "k": 1,
-     "label": "84 × 114 cm (image 70 × 100 cm, 7 cm white border)",
-     "price": 1800,
-     "edition": "10 + 2 AP"
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-1",
+   "title": "Explosions No. 2",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-02.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
     },
     {
-     "k": 2,
+     "k": 1,
      "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
-     "price": 2800,
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-2",
+   "title": "Explosions No. 3",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-03.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-3",
+   "title": "Explosions No. 4",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-04.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-4",
+   "title": "Explosions No. 5",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-05.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-5",
+   "title": "Explosions No. 6",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-06.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-6",
+   "title": "Explosions No. 7",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-07.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-7",
+   "title": "Explosions No. 8",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-08.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-8",
+   "title": "Explosions No. 9",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-09.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-9",
+   "title": "Explosions No. 10",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-10.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-10",
+   "title": "Explosions No. 11",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-11.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-11",
+   "title": "Explosions No. 12",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-12.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-12",
+   "title": "Explosions No. 13",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-13.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-13",
+   "title": "Explosions No. 14",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-14.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-14",
+   "title": "Explosions No. 15",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-15.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-15",
+   "title": "Explosions No. 16",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-16.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-16",
+   "title": "Explosions No. 17",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-17.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
+     "edition": "5 + 2 AP"
+    }
+   ]
+  },
+  {
+   "id": "9-17",
+   "title": "Explosions No. 18",
+   "series": "Explosions",
+   "image": "img/explosions/explosions-18.jpg",
+   "sizes": [
+    {
+     "k": 0,
+     "label": "42 × 59.4 cm, A2 (image 34 × 51.4 cm, 4 cm white border)",
+     "price": 350,
+     "edition": "50"
+    },
+    {
+     "k": 1,
+     "label": "104 × 134 cm (image 90 × 120 cm, 7 cm white border)",
+     "price": 2000,
      "edition": "5 + 2 AP"
     }
    ]
