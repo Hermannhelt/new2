@@ -1498,7 +1498,7 @@ function wireSeriesNext(root){const n=root.querySelector(".sd-next");if(!n)retur
   n.querySelectorAll("[data-se]").forEach(b=>b.onclick=()=>{const se=seriesList.find(x=>x.k===+b.dataset.se);openProduct(se.items[0]);prod.scrollTo(0,0)});
 }
 // picture used for a series on the Prints thumbnails (menu and overview)
-const SERIES_THUMB={"Flower Men":"img/flowermen/flower-men-12.jpg"};
+const SERIES_THUMB={"Flower Men":"img/flowermen/flower-men-12.jpg","Explosions":"img/explosions/explosions-18.jpg"};
 // The Flower Men book: sold from the Prints menu on its own page; option 1 bundles a small Flower Men print of the buyer's choice
 const BOOK={id:"book",title:"Flower Men",series:"Book",src:"img/book/flower-men-book-cover.jpg",imgs:["cover","stack","detail","spine","dark","flip"].map(n=>`img/book/flower-men-book-${n}.jpg`),opts:[{name:"Book",price:30},{name:"Book + small print",price:330}]};
 const PRINT_YEAR={"0-0":2016,"0-2":2016,"0-3":2016,"0-5":2016,"0-6":2016,"0-9":2016,"0-11":2016}; // year shown after the title on the print page
