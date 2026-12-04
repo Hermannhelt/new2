@@ -935,6 +935,11 @@ body.cart-open #scrim{background:var(--bg);opacity:.9;-webkit-backdrop-filter:bl
 .ov-slide video{width:100%;height:100%;object-fit:cover;display:block}
 :has(> video.sound-clip){position:relative}
 .snd-tag{position:absolute;left:10px;bottom:10px;z-index:2;font:400 11px/1 var(--sans,"Figtree",sans-serif);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.35);padding:6px 8px 5px;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* one look for every film: no dark bars beside it, and the Overview clip carries the same two controls as Well of Death */
+.pv-video video{margin-inline:auto;width:auto;max-width:100%;background:transparent}
+.snd-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;padding:10px 12px;font-size:var(--fs-s);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.snd-bar>span{pointer-events:auto;cursor:pointer}
+.snd-bar .snd-tag{position:static;background:none;padding:0;font:inherit;letter-spacing:0;text-transform:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pd-more{margin-top:46px;text-align:left}
 .pd-more-h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
 .pd-more-grid{display:grid;gap:44px}
@@ -1378,8 +1383,8 @@ projects.forEach((p,pi)=>{if(p.hidden)return;
     vid.addEventListener("loadedmetadata",()=>{if(vid.currentTime<t0)vid.currentTime=t0});
     vid.addEventListener("ended",()=>{vid.currentTime=t0;vid.play().catch(()=>{})});
     snd.onclick=()=>{vid.muted=!vid.muted;snd.textContent=vid.muted?"Sound on":"Sound off";snd.setAttribute("aria-pressed",!vid.muted);if(!vid.muted)vid.play().catch(()=>{})};
-    v.querySelector(".vid-open").onclick=()=>openProject(pi,0);
-    vid.onclick=()=>openProject(pi,0);
+    const watch=()=>{vid.muted=true;openProject(pi,0);setTimeout(()=>{const f=document.querySelector(".pv-film video");if(f){f.scrollIntoView({block:"center",behavior:"smooth"});f.muted=false;f.play().catch(()=>{})}},350)};
+    v.querySelector(".vid-open").onclick=watch;vid.onclick=watch;
     // play only while on screen, to save data and battery
     if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
       new IntersectionObserver(es=>{es[0].isIntersecting?vid.play().catch(()=>{}):vid.pause()},{threshold:.25}).observe(vid);
@@ -1448,7 +1453,7 @@ document.getElementById("close-info").onclick=()=>info(false);scrim.onclick=()=>
 
 function media(p,i,img){const c=p.clips&&p.clips[i],al=p.alts&&p.alts[i];
   if(al)return`<span class="alt-swap">${img}<img class="alt-b" src="${al}" alt=""></span>`; // two takes of one sitter, swapping every 2 s
-  return c?`<video${c.sound?` class="sound-clip" data-pi="${projects.indexOf(p)}"`:""} src="${c.src}" poster="${c.poster}" muted loop autoplay playsinline preload="metadata" aria-label="${p.title}, video${c.sound?", tap for sound":""}"></video>${c.sound?'<span class="snd-tag" aria-hidden="true">Sound</span>':""}`:img}
+  return c?`<video${c.sound?` class="sound-clip" data-pi="${projects.indexOf(p)}"`:""} src="${c.src}" poster="${c.poster}" muted loop autoplay playsinline preload="metadata" aria-label="${p.title}, video${c.sound?", tap for sound":""}"></video>${c.sound?'<span class="snd-bar"><span class="snd-tag" aria-hidden="true">Sound on</span><span class="snd-open" aria-hidden="true">Watch the film</span></span>':""}`:img}
 const lb=document.getElementById("lightbox"),lbImg=document.getElementById("lb-img");let cur=[0,0];
 function render(){const[pi,i]=cur,p=projects[pi];lbImg.style.aspectRatio=p.ratios?p.ratios[i]:(p.ratio||ratios[i%ratios.length]);
   lbImg.style.width="";lbImg.style.height="";
@@ -1585,8 +1590,8 @@ function openProject(pi,start){curPI=pi;if(typeof prod!=="undefined")prod.hidden
     :`<div class="pv-head"><button class="pv-back paren" id="pv-back">Back to overview</button>
     <span class="numeral">${ROMAN[pi]}</span><h1>${p.title}</h1></div>`)+`
     ${p.text&&!woven?`<div class="pv-text">${p.sub?`<p class="coda sub">${p.sub}</p>`:""}${p.text.map(x=>`<p>${x}</p>`).join("")}${p.coda?`<p class="coda">${p.coda}</p>`:""}${p.credit?`<p class="credit">${p.credit}</p>`:""}</div>`:""}
-    ${p.video?`<div class="pv-video"><video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="metadata" style="aspect-ratio:${p.video.r}"></video></div>`:""}
-    ${p.film?`<div class="pv-video pv-film"><video src="${p.film.src}" poster="${p.film.poster}" controls playsinline preload="none" style="aspect-ratio:${p.film.r}" aria-label="${p.title}, film"></video></div>`:""}
+    ${p.video?`<div class="pv-video pv-film"><video src="${p.video.src}" poster="${p.video.poster}" controls playsinline preload="metadata" style="aspect-ratio:${p.video.r}" aria-label="${p.title}, film"></video></div>`:""}
+    ${p.film?`<div class="pv-video pv-film"><video src="${p.film.src}" poster="${p.film.poster}" controls playsinline preload="metadata" style="aspect-ratio:${p.film.r}" aria-label="${p.title}, film"></video></div>`:""}
     <div class="pv-flow">${rows}</div>
     <div class="pv-next"><button class="paren" id="pv-top" style="font-family:var(--sans);font-size:var(--fs-s)">Back to overview</button><ol class="pv-list">${projects.filter(q=>!q.hidden).map((q,k)=>`<li style="--i:${k}"><button data-go="${k}"${k===pi?' class="current" aria-current="true"':""}><i>${ROMAN[k]}</i>${q.title}</button></li>`).join("")}</ol></div>`;
   if(!p.img)projEl.querySelectorAll(".pv-fig").forEach(f=>{const d=f.querySelector(".pv-ph");paint(d,p,+f.dataset.i,pi)});
@@ -2099,17 +2104,17 @@ document.querySelector("header .name").addEventListener("click",e=>{e.preventDef
 // Videos with sound (Shaman): they start silent; a tap turns the sound on (and mutes any other), a second tap turns it off, without opening the viewer
 document.addEventListener("click",e=>{const t=e.target;
   // tapping the clip itself (not the Sound label) plays the full film large, like Well of Death
-  {const tv=t.closest&&!t.closest(".snd-tag")&&(t.matches("video.sound-clip")?t:t.querySelector&&t.querySelector(":scope > video.sound-clip"));
+  {const tv=t.closest&&!t.closest(".snd-tag")&&(t.matches("video.sound-clip")?t:t.closest(".snd-open")?t.closest(".snd-bar").parentElement.querySelector("video.sound-clip"):t.querySelector&&t.querySelector(":scope > video.sound-clip"));
    if(tv&&!t.closest(".pv-film")){e.preventDefault();e.stopPropagation();tv.muted=true;
      const pi=+tv.dataset.pi,go=()=>{const f=document.querySelector(".pv-film video");if(!f)return;f.scrollIntoView({block:"center",behavior:"smooth"});f.muted=false;f.play().catch(()=>{})};
      if(!document.querySelector(".pv-film video"))openProject(pi,0);setTimeout(go,350);return}}
-  const v=!t.closest?null:t.matches(".snd-tag")?t.parentElement.querySelector("video.sound-clip"):null;
+  const v=!t.closest?null:t.matches(".snd-tag")?t.closest(".snd-bar").parentElement.querySelector("video.sound-clip"):null;
   if(!v)return;e.preventDefault();e.stopPropagation();
   const on=v.muted;document.querySelectorAll("video.sound-clip").forEach(o=>{if(o!==v)o.muted=true});
   v.muted=!on;if(on){v.play().catch(()=>{})}
-  document.querySelectorAll("video.sound-clip").forEach(o=>{const g=o.parentElement.querySelector(".snd-tag");if(g){g.textContent=o.muted?"Sound":"Sound off"}})},true);
+  document.querySelectorAll("video.sound-clip").forEach(o=>{const g=o.parentElement.querySelector(".snd-tag");if(g){g.textContent=o.muted?"Sound on":"Sound off"}})},true);
 // a video playing with sound goes quiet again once it leaves the screen
-{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&!en.target.muted){en.target.muted=true;const g=en.target.parentElement.querySelector(".snd-tag");if(g)g.textContent="Sound"}}));
+{const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&!en.target.muted){en.target.muted=true;const g=en.target.parentElement.querySelector(".snd-tag");if(g)g.textContent="Sound on"}}));
  const watch=()=>document.querySelectorAll("video.sound-clip:not([data-io])").forEach(v=>{v.dataset.io=1;io.observe(v)});
  watch();new MutationObserver(watch).observe(document.body,{childList:true,subtree:true})}
 
