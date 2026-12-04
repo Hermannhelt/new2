@@ -940,6 +940,8 @@ body.cart-open #scrim{background:var(--bg);opacity:.9;-webkit-backdrop-filter:bl
 .snd-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;padding:10px 12px;font-size:var(--fs-s);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 .snd-bar>span{pointer-events:auto;cursor:pointer}
 .snd-bar .snd-tag{position:static;background:none;padding:0;font:inherit;letter-spacing:0;text-transform:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* the opening picture on Overview (Flower Men) is shown larger on computer screens */
+@media (min-width:900px){.feature.lead{--mh:min(88vh,1040px)}}
 .pd-more{margin-top:46px;text-align:left}
 .pd-more-h{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
 .pd-more-grid{display:grid;gap:44px}
@@ -1323,7 +1325,7 @@ function buildSwipe(s,p,pi){
 }
 function buildFeature(s,p,pi){
   s.querySelector(".strip").remove();
-  const f=document.createElement("div");if(p.zoom)f.style.setProperty("--zoom",p.zoom);f.className="feature"+(p.bleed?" bleed":"")+(p.full?" full":"")+(p.noZoom?" no-zoom":"")+(p.matte?" matte":"")+(p.noThumbs?" no-thumbs":"")+(p.blend?" blend":"");
+  const f=document.createElement("div");if(p.zoom)f.style.setProperty("--zoom",p.zoom);f.className="feature"+(p.bleed?" bleed":"")+(p.full?" full":"")+(p.noZoom?" no-zoom":"")+(p.matte?" matte":"")+(p.noThumbs?" no-thumbs":"")+(p.blend?" blend":"")+(pi===0?" lead":"");
   const pad=n=>String(n).padStart(2,"0");
   const st=p.start||0;
   f.innerHTML=`<button class="feat-main" aria-label="Open image in viewer">${Array.from({length:p.n},(_,i)=>`<img src="${p.img(i)}" alt="${p.title}, image ${i+1}" loading="${pi===0&&!p.cover&&i===st?"eager":"lazy"}"${pi===0&&!p.cover&&i===st?' fetchpriority="high"':""} class="${i===st?"on":""}">`).join("")}</button>
