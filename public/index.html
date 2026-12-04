@@ -1562,9 +1562,11 @@ function openProject(pi,start){curPI=pi;if(typeof prod!=="undefined")prod.hidden
   const pattern=[["c",[78],[100]],["pair",[42,30],[92,74]],["s",[38],[78]],["e",[58],[90]],["pair",[30,44],[74,92]],["e",[34],[72]],["c",[66],[100]]];
   let i=0,k=0,rows="";const rowList=[];const wSpan=p.weaveSpan||4,wChunks=p.weaveChunks||3,bEvery=p.bleedEvery===undefined?3:p.bleedEvery;
   const fig=(j,w,mw)=>`<figure class="pv-fig${bEvery&&j>0&&j%bEvery===0?" full":""}" data-i="${j}" style="--r:${ratio(j)};--w:${w}%;--mw:${mw}%">${p.img?media(p,j,`<img src="${p.img(j)}" alt="${(p.captions&&p.captions[j])||`${p.title}, image ${j+1}`}" loading="${j<2?"eager":"lazy"}">`):`<div class="pv-ph" style="aspect-ratio:${ratio(j)}"></div>`}<figcaption>${pad(j+1)} / ${pad(p.n)}${p.captions&&p.captions[j]?`<span class="pv-cap">${p.captions[j]}</span>`:""}</figcaption></figure>`;
-  while(i<p.n){const [al,ws,mws]=pattern[k%pattern.length];k++;
-    if(al==="pair"&&i+1<p.n){rowList.push(`<div class="pv-row pair c">${fig(i,ws[0],mws[0])}${fig(i+1,ws[1],mws[1])}</div>`);i+=2}
-    else{const a=al==="pair"?"c":al;rowList.push(`<div class="pv-row ${a}">${fig(i,ws[0],mws[0])}</div>`);i++}}
+  // a clip that is also shown as the full film at the top is left out of the flow, so the film appears once
+  const idx=[...Array(p.n).keys()].filter(j=>!(p.film&&p.clips&&p.clips[j]&&p.clips[j].sound)),N=idx.length;
+  while(i<N){const [al,ws,mws]=pattern[k%pattern.length];k++;
+    if(al==="pair"&&i+1<N){rowList.push(`<div class="pv-row pair c">${fig(idx[i],ws[0],mws[0])}${fig(idx[i+1],ws[1],mws[1])}</div>`);i+=2}
+    else{const a=al==="pair"?"c":al;rowList.push(`<div class="pv-row ${a}">${fig(idx[i],ws[0],mws[0])}</div>`);i++}}
   // weave: the text is broken into short pieces placed between the pictures, starting with a picture
   const woven=p.weave!==false&&p.text;
   if(woven){const sents=p.text.flatMap(par=>par.match(/[^.!?]+[.!?]+(\s|$)/g)||[par]).map(x=>x.trim());
